@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4">
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold">QR Code For Your</h1>
+    </div>
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-8">
+        <!-- Left panel -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h1 class="text-2xl font-bold mb-4">Custom QR Code</h1>
+            <label class="block mb-2 text-sm font-medium">Text or URL</label>
+            <textarea id="qrText" rows="3" class="w-full p-3 border rounded mb-4" title="Enter text or URL for the QR code" placeholder="Enter text or URL">https://example.com</textarea>
+
+            <label class="block mb-2 text-sm font-medium">Size: <span id="sizeDisplay">300</span>px</label>
+            <input type="range" id="qrSize" min="100" max="1000" value="300" class="w-full mb-4" title="Adjust the size of the QR code">
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block mb-1 text-sm">Foreground</label>
+                    <input type="color" id="fgColor" value="#000000" class="w-full h-10 rounded border" title="Select foreground color">
+                </div>
+                <div>
+                    <label class="block mb-1 text-sm">Background</label>
+                    <input type="color" id="bgColor" value="#ffffff" class="w-full h-10 rounded border" title="Select background color">
+                </div>
+            </div>
+
+            <label class="block mb-2 text-sm font-medium">Error Correction Level</label>
+            <select id="errorLevel" class="w-full p-3 border rounded mb-6" title="Select error correction level">
+                <option value="L">L - Low (~7%)</option>
+                <option value="M" selected>M - Medium (~15%)</option>
+                <option value="Q">Q - Quartile (~25%)</option>
+                <option value="H">H - High (~30%)</option>
+            </select>
+
+            <button id="downloadBtn" type="button" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+                Download PNG
+            </button>
+        </div>
+
+        <!-- Right panel -->
+        <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center justify-center">
+            <h2 class="text-xl font-bold mb-4">Live Preview</h2>
+            <div id="qrPreview" class="bg-gray-50 p-4 border rounded-lg"></div>
+        </div>
+    </div>
+
+    <script>
+        const qrText = document.getElementById("qrText");
+        const qrSize = document.getElementById("qrSize");
+        const fgColor = document.getElementById("fgColor");
+        const bgColor = document.getElementById("bgColor");
+        const errorLevel = document.getElementById("errorLevel");
+        const sizeDisplay = document.getElementById("sizeDisplay");
+        const preview = document.getElementById("qrPreview");
+        const downloadBtn = document.getElementById("downloadBtn");
+
+        let qrCode;
+
+        function generateQR() {
+            preview.innerHTML = "";
+            qrCode = new QRCode(preview, {
+                text: qrText.value,
+                width: parseInt(qrSize.value),
+                height: parseInt(qrSize.value),
+                colorDark: fgColor.value,
+                colorLight: bgColor.value,
+                correctLevel: QRCode.CorrectLevel[errorLevel.value],
+            });
+        }
+
+        qrText.addEventListener("input", generateQR);
+        qrSize.addEventListener("input", () => {
+            sizeDisplay.textContent = qrSize.value;
+            generateQR();
+        });
+        fgColor.addEventListener("input", generateQR);
+        bgColor.addEventListener("input", generateQR);
+        errorLevel.addEventListener("change", generateQR);
+
+        downloadBtn.addEventListener("click", () => {
+            const img = preview.querySelector("img");
+            if (img) {
+                const link = document.createElement("a");
+                link.href = img.src;
+                link.download = "qrcode.png";
+                link.click();
+            }
+        });
+
+        // Initial load
+        generateQR();
+    </script>
+</body>
+
+</html>
