@@ -1,784 +1,105 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio มืออาชีพ</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#D8087E',
-            secondary: '#FF6FB5',
-            accent: '#9A0159',
-            light: '#FFE1F0',
-            dark: '#4A0538',
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      font-family: 'Prompt', sans-serif;
-      scroll-behavior: smooth;
-    }
-
-    /* ให้เลื่อนแล้วไม่โดน header บัง */
-    section {
-      scroll-margin-top: 100px;
-    }
-
-    .section {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .8s ease, transform .8s ease;
-    }
-
-    .section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .nav-link.active {
-      border-bottom: 3px solid #D8087E;
-      color: #D8087E;
-    }
-
-    .certificate-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 15px -3px rgba(216, 8, 126, .2), 0 4px 6px -2px rgba(216, 8, 126, .1);
-    }
-
-    .gradient-bg {
-      background: linear-gradient(135deg, #D8087E 0%, #FF6FB5 100%);
-    }
-
-    .text-gradient {
-      background: linear-gradient(135deg, #D8087E 0%, #FF6FB5 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-pattern {
-      background-color: #FFE1F0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23d8087e' fill-opacity='0.1'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
 </head>
 
-<body class="bg-light min-h-screen">
-  <!-- Header & Navigation -->
-  <header class="fixed w-full bg-white/95 shadow-md z-50">
-    <div class="mx-auto max-w-screen-2xl px-6 xl:px-10 py-3">
-      <nav class="flex justify-between items-center">
-        <div class="text-2xl xl:text-3xl font-bold text-gradient">MY<span class="text-dark">PORTFOLIO</span></div>
-
-        <div class="hidden lg:flex space-x-8 xl:space-x-10 text-[15px] xl:text-base">
-          <a href="#profile"
-            class="nav-link py-2 px-1 font-medium text-gray-700 hover:text-primary transition active">PROFILE</a>
-          <a href="#education"
-            class="nav-link py-2 px-1 font-medium text-gray-700 hover:text-primary transition">EDUCATION</a>
-          <a href="#certificate"
-            class="nav-link py-2 px-1 font-medium text-gray-700 hover:text-primary transition">CERTIFICATE</a>
-          <a href="#contact"
-            class="nav-link py-2 px-1 font-medium text-gray-700 hover:text-primary transition">CONTACT</a>
-        </div>
-
-        <!-- Mobile menu button (ยังคงไว้ แต่ desktop จะซ่อน) -->
-        <div class="lg:hidden">
-          <button id="mobile-menu-button" class="text-gray-700 hover:text-primary focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </nav>
-
-      <!-- Mobile menu -->
-      <div id="mobile-menu" class="lg:hidden hidden bg-white pt-2 pb-4 px-4">
-        <a href="#profile"
-          class="mobile-link block py-2 text-gray-700 hover:text-primary border-b border-gray-200">PROFILE</a>
-        <a href="#education"
-          class="mobile-link block py-2 text-gray-700 hover:text-primary border-b border-gray-200">EDUCATION</a>
-        <a href="#certificate"
-          class="mobile-link block py-2 text-gray-700 hover:text-primary border-b border-gray-200">CERTIFICATE</a>
-        <a href="#contact" class="mobile-link block py-2 text-gray-700 hover:text-primary">CONTACT</a>
-      </div>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4">
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold">QR Code For Your</h1>
     </div>
-  </header>
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-8">
+        <!-- Left panel -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h1 class="text-2xl font-bold mb-4">Custom QR Code</h1>
+            <label class="block mb-2 text-sm font-medium">Text or URL</label>
+            <textarea id="qrText" rows="3" class="w-full p-3 border rounded mb-4" title="Enter text or URL for the QR code" placeholder="Enter text or URL">https://example.com</textarea>
 
-  <!-- Hero Section -->
-  <section class=" pt-36 pb-20 lg:pt-40">
-    <div class="mx-auto max-w-screen-2xl px-6 xl:px-10">
-      <div class="flex flex-col items-center text-center">
-        <h1 class="text-5xl lg:text-6xl xl:text-7xl font-bold text-gradient mb-6 leading-tight">ผลงานด้านเว็บไซต์</h1>
-        <p class="text-lg lg:text-xl text-gray-700 max-w-3xl mb-10 leading-relaxed">
-          ยินดีต้อนรับสู่ Portfolio ของฉัน ที่นี่คุณจะได้พบกับผลงาน ประสบการณ์ และทักษะต่างๆ ของฉัน
-        </p>
-        <a href="#profile"
-          class="gradient-bg text-white font-medium py-3.5 px-10 rounded-full hover:shadow-lg transition duration-300 transform hover:-translate-y-1">ดูโปรไฟล์ของฉัน</a>
-      </div>
-    </div>
-  </section>
+            <label class="block mb-2 text-sm font-medium">Size: <span id="sizeDisplay">300</span>px</label>
+            <input type="range" id="qrSize" min="100" max="1000" value="300" class="w-full mb-4" title="Adjust the size of the QR code">
 
-  <!-- Main Content -->
-  <main class="mx-auto max-w-screen-2xl px-6 xl:px-10 pb-16">
-    <!-- Profile Section -->
-    <section id="profile" class="section py-19 lg:py-30">
-      <div class="grid grid-cols-12 gap-10">
-        <div class="col-span-12 lg:col-span-4 flex justify-center">
-          <div class="relative w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-white shadow-lg">
-            <img src="Khal.jpg" alt="" class="object-cover w-full h-full" />
-            </svg>
-          </div>
-        </div>
-
-        <div class="col-span-12 lg:col-span-8">
-          <h1 class="text-3xl lg:text-4xl font-bold text-dark mb-2">นายคาล </h1>
-          <h2 class="text-xl lg:text-2xl text-primary mb-5">นักศึกษาชั้นประกาศณ๊ยบัตรวิชาชีพชั้นปีที่ 2</h2>
-
-          <div class="bg-white rounded-xl shadow-md p-6 lg:p-8 mb-6">
-            <h3 class="text-lg lg:text-xl font-semibold text-dark mb-3">เกี่ยวกับฉัน</h3>
-            <p class="text-gray-700 leading-relaxed mb-4">
-              นี่คือพื้นที่สำหรับแนะนำตัวคุณ ความเชี่ยวชาญ ประสบการณ์ และสิ่งที่คุณสนใจ… Lorem ipsum dolor, sit amet
-              consectetur adipisicing elit. Dolorum qui repellendus, sapiente, ipsam pariatur doloribus dolorem, ipsum
-              praesentium ea dignissimos vero molestias exercitationem necessitatibus aspernatur provident est delectus
-              optio tenetur. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ab laboriosam harum nemo placeat
-              minima quis consectetur natus ullam veniam tenetur soluta, beatae, nobis rem necessitatibus
-            </p>
-            <p class="text-gray-700 leading-relaxed">
-              เพิ่มข้อมูลทักษะ/ผลงานเด่น เพื่อให้ผู้อ่านรู้จักคุณมากขึ้น
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-3">
-            <span class="bg-light text-primary px-4 py-2 rounded-full border border-primary">HTML/CSS</span>
-            <span class="bg-light text-primary px-4 py-2 rounded-full border border-primary">JavaScript</span>
-            <span class="bg-light text-primary px-4 py-2 rounded-full border border-primary">React</span>
-            <span class="bg-light text-primary px-4 py-2 rounded-full border border-primary">UI/UX Design</span>
-            <span class="bg-light text-primary px-4 py-2 rounded-full border border-primary">Responsive Design</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="section py-16 lg:py-20">
-      <h1 class="text-4xl lg:text-4xl font-bold text-center text-dark mb-5">ประวัติการศึกษา</h1>
-      <div class="w-24 h-1 bg-primary mx-auto mb-12 rounded-full"></div>
-
-      <div class="max-w-5xl mx-auto">
-        <div class="relative">
-          <div class="absolute left-1/2 -translate-x-1/2 h-full w-1 bg-secondary"></div>
-
-          <!-- Item 1 -->
-          <div class="relative mb-12">
-            <div class="grid grid-cols-1 lg:grid-cols-2 items-center">
-              <div class="order-2 lg:order-1"></div>
-              <div
-                class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white z-10">
-              </div>
-              <div class="order-1 lg:order-2 lg:pl-8">
-                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary hover:shadow-lg transition">
-                  <h3 class="text-xl font-semibold text-dark">ปริญญาตรี</h3>
-                  <p class="text-primary font-medium">2560 - 2564</p>
-                  <p class="text-gray-700 mt-2">คณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์</p>
-                  <p class="text-gray-700">มหาวิทยาลัยชื่อดัง</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 2 -->
-          <div class="relative mb-12">
-            <div class="grid grid-cols-1 lg:grid-cols-2 items-center">
-              <div class="lg:pr-8">
-                <div class="bg-white p-6 rounded-lg shadow-md border-r-4 border-primary hover:shadow-lg transition">
-                  <h3 class="text-xl font-semibold text-dark">มัธยมศึกษาตอนปลาย</h3>
-                  <p class="text-primary font-medium">2557 - 2560</p>
-                  <p class="text-gray-700 mt-2">แผนกช่างเทคนิคคอมพิวเตอร์</p>
-                  <p class="text-gray-700">วิทยาลัยเทนิสมุทรสงคราม</p>
-                </div>
-              </div>
-              <div
-                class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white z-10">
-              </div>
-              <div></div>
-            </div>
-          </div>
-
-          <!-- Item 3 -->
-          <div class="relative">
-            <div class="grid grid-cols-1 lg:grid-cols-2 items-center">
-              <div class="order-2 lg:order-1"></div>
-              <div
-                class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white z-10">
-              </div>
-              <div class="order-1 lg:order-2 lg:pl-8">
-                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary hover:shadow-lg transition">
-                  <h3 class="text-xl font-semibold text-dark">มัธยมศึกษาตอนต้น</h3>
-                  <p class="text-primary font-medium">2554 - 2557</p>
-                  <p class="text-gray-700 mt-2">โรงเรียนวัดศรัทธา</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Certificate Section -->
-    <section id="certificate" class="section py-16 lg:py-20 bg-white rounded-3xl shadow-md">
-      <h2 class="text-3xl lg:text-4xl font-bold text-center text-dark mb-4">ประกาศนียบัตรและความสำเร็จ</h2>
-      <div class="w-24 h-1 bg-primary mx-auto mb-12 rounded-full"></div>
-
-      <div class="px-2 lg:px-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-          <!-- Card 1 -->
-          <div class="certificate-card bg-white rounded-xl shadow-md overflow-hidden transition border border-gray-100">
-            <div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
-              <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold text-dark mb-2">Web Development Certification</h3>
-              <p class="text-primary font-medium mb-2">2565</p>
-              <p class="text-gray-600 mb-4">หลักสูตรการพัฒนาเว็บไซต์ขั้นสูง จาก Coding Academy</p>
-              <button class="view-certificate text-primary hover:text-accent font-medium flex items-center">
-                ดูประกาศนียบัตร
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="certificate-card bg-white rounded-xl shadow-md overflow-hidden transition border border-gray-100">
-            <div class="h-48 bg-gradient-to-r from-secondary to-primary flex items-center justify-center">
-              <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-              </svg>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold text-dark mb-2">UX/UI Design Certificate</h3>
-              <p class="text-primary font-medium mb-2">2564</p>
-              <p class="text-gray-600 mb-4">หลักสูตรการออกแบบประสบการณ์ผู้ใช้และส่วนต่อประสาน</p>
-              <button class="view-certificate text-primary hover:text-accent font-medium flex items-center">
-                ดูประกาศนียบัตร
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="certificate-card bg-white rounded-xl shadow-md overflow-hidden transition border border-gray-100">
-            <div class="h-48 bg-gradient-to-r from-accent to-primary flex items-center justify-center">
-              <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-              </svg>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold text-dark mb-2">Data Science Fundamentals</h3>
-              <p class="text-primary font-medium mb-2">2563</p>
-              <p class="text-gray-600 mb-4">หลักสูตรพื้นฐานวิทยาศาสตร์ข้อมูลและการวิเคราะห์</p>
-              <button class="view-certificate text-primary hover:text-accent font-medium flex items-center">
-                ดูประกาศนียบัตร
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="certificate-card bg-white rounded-xl shadow-md overflow-hidden transition border border-gray-100">
-            <div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
-              <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M12 9v3m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold text-dark mb-2">Cybersecurity Essentials</h3>
-              <p class="text-primary font-medium mb-2">2562</p>
-              <p class="text-gray-600 mb-4">หลักสูตรพื้นฐานความปลอดภัยไซเบอร์และการป้องกันข้อมูล</p>
-              <button class="view-certificate text-primary hover:text-accent font-medium flex items-center">
-                ดูประกาศนียบัตร
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 5 -->
-          <div class="certificate-card bg-white rounded-xl shadow-md overflow-hidden transition border border-gray-100">
-            <div class="h-48 bg-gradient-to-r from-secondary to-accent flex items-center justify-center">
-              <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M12 2v2m0 16v2m10-10h-2M4 12H2m16.364-7.364l-1.414 1.414M6.05 17.95l-1.414 1.414m12.728 0l1.414-1.414M6.05 6.05L4.636 4.636" />
-              </svg>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold text-dark mb-2">Cloud Computing Basics</h3>
-              <p class="text-primary font-medium mb-2">2561</p>
-              <p class="text-gray-600 mb-4">หลักสูตรพื้นฐานการประมวลผลแบบคลาวด์และการจัดการเซิร์ฟเวอร์</p>
-              <button class="view-certificate text-primary hover:text-accent font-medium flex items-center">
-                ดูประกาศนียบัตร
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 6 -->
-          <div class="certificate-card bg-white rounded-xl shadow-md overflow-hidden transition border border-gray-100">
-            <div class="h-48 bg-gradient-to-r from-accent to-secondary flex items-center justify-center">
-              <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M12 4.354a4 4 0 100 15.292M16 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2m-8 0H6a2 2 0 01-2-2v-4a2 2 0 012-2h2" />
-              </svg>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold text-dark mb-2">Artificial Intelligence Basics</h3>
-              <p class="text-primary font-medium mb-2">2560</p>
-              <p class="text-gray-600 mb-4">หลักสูตรพื้นฐานปัญญาประดิษฐ์และการเรียนรู้ของเครื่อง</p>
-              <button class="view-certificate text-primary hover:text-accent font-medium flex items-center">
-                ดูประกาศนียบัตร
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-
-
-        </div>
-      </div>
-    </section>
-    <!-- QR Code Generator Section -->
-    <section id="qrcode" class="section py-16 lg:py-20">
-      <h2 class="text-3xl lg:text-4xl font-bold text-center text-dark mb-4">สร้าง QR Code</h2>
-      <div class="w-24 h-1 bg-primary mx-auto mb-12 rounded-full"></div>
-      <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
-        <div class="flex flex-col lg:flex-row">
-          <div class="w-full lg:w-1/2 p-8 xl:p-10">
-            <form id="qr-form" class="space-y-6">
-              <div>
-                <label for="qr-type" class="block text-gray-700 font-medium mb-1">ประเภท QR Code</label>
-                <select id="qr-type"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
-                  <option value="url">ลิงก์เว็บไซต์</option>
-                  <option value="text">ข้อความ</option>
-                  <option value="email">อีเมล</option>
-                  <option value="phone">เบอร์โทรศัพท์</option>
-                  <option value="sms">SMS</option>
-                </select>
-              </div>
-              <div id="url-input" class="qr-input">
-                <label for="qr-url" class="block text-gray-700 font-medium mb-1">URL</label>
-                <input type="url" id="qr-url"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg"
-                  placeholder="https://example.com">
-              </div>
-              <div id="text-input" class="qr-input hidden">
-                <label for="qr-text" class="block text-gray-700 font-medium mb-1">ข้อความ</label>
-                <input type="text" id="qr-text"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg"
-                  placeholder="ข้อความที่ต้องการ">
-              </div>
-              <div id="email-input" class="qr-input hidden">
-                <label for="qr-email" class="block text-gray-700 font-medium mb-1">อีเมล</label>
-                <input type="email" id="qr-email"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg mb-2"
-                  placeholder="your@email.com">
-                <input type="text" id="qr-email-subject"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg mb-2" placeholder="หัวข้อ">
-                <textarea id="qr-email-body"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg"
-                  placeholder="ข้อความ"></textarea>
-              </div>
-              <div id="phone-input" class="qr-input hidden">
-                <label for="qr-phone" class="block text-gray-700 font-medium mb-1">เบอร์โทรศัพท์</label>
-                <input type="tel" id="qr-phone"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg"
-                  placeholder="08xxxxxxxx">
-              </div>
-              <div id="sms-input" class="qr-input hidden">
-                <label for="qr-sms-phone" class="block text-gray-700 font-medium mb-1">เบอร์โทรศัพท์</label>
-                <input type="tel" id="qr-sms-phone"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg mb-2"
-                  placeholder="08xxxxxxxx">
-                <textarea id="qr-sms-message"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg"
-                  placeholder="ข้อความ SMS"></textarea>
-              </div>
-              <div>
-                <label for="qr-size" class="block text-gray-700 font-medium mb-1">ขนาด</label>
-                <select id="qr-size" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
-                  <option value="128">128x128</option>
-                  <option value="256" selected>256x256</option>
-                  <option value="512">512x512</option>
-                </select>
-              </div>
-              <button type="submit"
-                class="gradient-bg hover:opacity-90 text-white font-medium py-3 px-6 rounded-lg transition duration-300 w-full transform hover:-translate-y-1">สร้าง
-                QR Code</button>
-            </form>
-          </div>
-          <div class="w-full lg:w-1/2 gradient-bg p-8 xl:p-10 flex flex-col items-center justify-center">
-            <div id="qrcode-placeholder" class="flex flex-col items-center justify-center h-full">
-              <span class="text-white text-lg">QR Code ของคุณจะแสดงที่นี่</span>
-            </div>
-            <div id="qrcode-result" class="hidden"></div>
-            <div id="qrcode-actions" class="hidden mt-6 flex flex-col items-center">
-              <button id="download-qr"
-                class="bg-white text-primary font-medium py-2 px-6 rounded-lg shadow hover:bg-light transition mb-2">
-                ดาวน์โหลด QR Code
-              </button>
-              <button id="new-qr"
-                class="bg-white text-dark font-medium py-2 px-6 rounded-lg shadow hover:bg-light transition">สร้างใหม่</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section py-16 lg:py-20">
-      <h2 class="text-3xl lg:text-4xl font-bold text-center text-dark mb-4">ติดต่อฉัน</h2>
-      <div class="w-24 h-1 bg-primary mx-auto mb-12 rounded-full"></div>
-
-      <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
-        <div class="flex flex-col lg:flex-row">
-          <div class="w-full lg:w-1/2 gradient-bg text-white p-8 xl:p-10">
-            <h3 class="text-2xl font-semibold mb-6">ข้อมูลการติดต่อ</h3>
-            <div class="space-y-6">
-              <div class="flex items-start">
-                <div class="bg-white/20 p-3 rounded-full mr-4">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 012 2z" />
-                  </svg>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block mb-1 text-sm">Foreground</label>
+                    <input type="color" id="fgColor" value="#000000" class="w-full h-10 rounded border" title="Select foreground color">
                 </div>
                 <div>
-                  <p class="font-medium text-lg">อีเมล</p>
-                  <p>Khal.ll20051115@gmail.com</p>
+                    <label class="block mb-1 text-sm">Background</label>
+                    <input type="color" id="bgColor" value="#ffffff" class="w-full h-10 rounded border" title="Select background color">
                 </div>
-              </div>
-              <div class="flex items-start">
-                <div class="bg-white/20 p-3 rounded-full mr-4">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                </div>
-                <div>
-                  <p class="font-medium text-lg">โทรศัพท์</p>
-                  <p>094-3967991</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <div class="bg-white/20 p-3 rounded-full mr-4">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <p class="font-medium text-lg">ที่อยู่</p>
-                  <p>สมุทรสงคราม, ประเทศไทย</p>
-                </div>
-              </div>
             </div>
 
-            <div class="mt-12">
-              <h4 class="text-xl font-semibold mb-6">ติดตามฉันได้ที่</h4>
-              <div class="flex space-x-4">
-                <!-- social icons (คงไว้) -->
-                <!-- ... -->
-              </div>
-            </div>
-          </div>
+            <label class="block mb-2 text-sm font-medium">Error Correction Level</label>
+            <select id="errorLevel" class="w-full p-3 border rounded mb-6" title="Select error correction level">
+                <option value="L">L - Low (~7%)</option>
+                <option value="M" selected>M - Medium (~15%)</option>
+                <option value="Q">Q - Quartile (~25%)</option>
+                <option value="H">H - High (~30%)</option>
+            </select>
 
-          <div class="w-full lg:w-1/2 p-8 xl:p-10">
-            <h3 class="text-2xl font-semibold text-dark mb-6">ส่งข้อความถึงฉัน</h3>
-            <form id="contact-form" class="space-y-4">
-              <div>
-                <label for="name" class="block text-gray-700 font-medium mb-1">ชื่อ</label>
-                <input type="text" id="name" name="name"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                  required>
-              </div>
-              <div>
-                <label for="email" class="block text-gray-700 font-medium mb-1">อีเมล</label>
-                <input type="email" id="email" name="email"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                  required>
-              </div>
-              <div>
-                <label for="subject" class="block text-gray-700 font-medium mb-1">หัวข้อ</label>
-                <input type="text" id="subject" name="subject"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                  required>
-              </div>
-              <div>
-                <label for="message" class="block text-gray-700 font-medium mb-1">ข้อความ</label>
-                <textarea id="message" name="message" rows="4"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                  required></textarea>
-              </div>
-              <button type="submit"
-                class="gradient-bg hover:opacity-90 text-white font-medium py-3 px-6 rounded-lg transition duration-300 w-full transform hover:-translate-y-1">ส่งข้อความ</button>
-            </form>
-          </div>
+            <button id="downloadBtn" type="button" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+                Download PNG
+            </button>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="gradient-bg text-white py-12">
-    <div class="mx-auto max-w-screen-2xl px-6 xl:px-10">
-      <div class="flex flex-col md:flex-row justify-between items-center">
-        <div class="mb-6 md:mb-0">
-          <h2 class="text-3xl font-bold mb-2">MY<span class="text-light">PORTFOLIO</span></h2>
-          <p class="text-gray-200">ออกแบบและพัฒนาด้วยความใส่ใจ</p>
+        <!-- Right panel -->
+        <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center justify-center">
+            <h2 class="text-xl font-bold mb-4">Live Preview</h2>
+            <div id="qrPreview" class="bg-gray-50 p-4 border rounded-lg"></div>
         </div>
-        <div class="flex flex-col items-center md:items-end">
-          <p class="mb-2">© 2023 MY PORTFOLIO. สงวนลิขสิทธิ์.</p>
-          <!-- social icons (คงไว้) -->
-        </div>
-      </div>
     </div>
-  </footer>
 
-  <!-- Certificate Modal -->
-  <div id="certificate-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-      <div class="p-6">
-        <div class="flex justify-between items-center mb-4">
-          <h3 class="text-2xl font-bold text-dark" id="modal-title">ประกาศนียบัตร</h3>
-          <button id="close-modal" class="text-gray-500 hover:text-gray-700">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        <div id="modal-content" class="text-center">
-          <div class="bg-light p-8 rounded-lg mb-4">
-            <svg class="w-24 h-24 mx-auto text-primary mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <h4 class="text-xl font-semibold text-dark mb-2" id="modal-cert-title"></h4>
-            <p class="text-primary font-medium mb-2" id="modal-cert-date"></p>
-            <p class="text-gray-600" id="modal-cert-desc"></p>
-          </div>
-          <div class="border-t border-b border-dashed border-primary py-6 my-6">
-            <p class="text-gray-600 mb-4">ประกาศนียบัตรนี้มอบให้เพื่อรับรองว่า</p>
-            <p class="text-2xl font-bold text-dark mb-4">คาล </p>
-            <p class="text-gray-600">ได้ผ่านการอบรมและทดสอบตามมาตรฐานที่กำหนด</p>
-          </div>
-          <div class="flex justify-center">
-            <button
-              class="gradient-bg text-white font-medium py-2 px-6 rounded-lg hover:opacity-90 transition duration-300">ดาวน์โหลด
-              PDF</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <script>
+        const qrText = document.getElementById("qrText");
+        const qrSize = document.getElementById("qrSize");
+        const fgColor = document.getElementById("fgColor");
+        const bgColor = document.getElementById("bgColor");
+        const errorLevel = document.getElementById("errorLevel");
+        const sizeDisplay = document.getElementById("sizeDisplay");
+        const preview = document.getElementById("qrPreview");
+        const downloadBtn = document.getElementById("downloadBtn");
 
-  <!-- Back to top button -->
-  <button id="back-to-top"
-    class="fixed bottom-6 right-6 gradient-bg text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:shadow-xl">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-    </svg>
-  </button>
+        let qrCode;
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      // Mobile menu toggle
-      const mobileMenuButton = document.getElementById('mobile-menu-button');
-      const mobileMenu = document.getElementById('mobile-menu');
-      mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-
-      // Navigation active state
-      const sections = document.querySelectorAll('section');
-      const navLinks = document.querySelectorAll('.nav-link');
-      const mobileLinks = document.querySelectorAll('.mobile-link');
-
-      function setActiveLink() {
-        let current = '';
-        sections.forEach(section => {
-          const sectionTop = section.offsetTop;
-          if (window.scrollY >= (sectionTop - 220)) current = section.getAttribute('id');
-        });
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
-        });
-      }
-
-      // Smooth scrolling
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          const targetId = this.getAttribute('href');
-          const targetElement = document.querySelector(targetId);
-          if (!targetElement) return;
-          window.scrollTo({ top: targetElement.offsetTop - 88, behavior: 'smooth' });
-          if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
-        });
-      });
-
-      // Scroll animations
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.section').forEach(section => observer.observe(section));
-
-      // Certificate modal
-      const certificateModal = document.getElementById('certificate-modal');
-      const closeModal = document.getElementById('close-modal');
-      const viewCertificateButtons = document.querySelectorAll('.view-certificate');
-      const modalTitle = document.getElementById('modal-cert-title');
-      const modalDate = document.getElementById('modal-cert-date');
-      const modalDesc = document.getElementById('modal-cert-desc');
-
-      viewCertificateButtons.forEach(button => {
-        button.addEventListener('click', function () {
-          const card = this.closest('.certificate-card');
-          modalTitle.textContent = card.querySelector('h3').textContent;
-          modalDate.textContent = card.querySelector('.text-primary').textContent;
-          modalDesc.textContent = card.querySelector('p:nth-of-type(2)').textContent;
-          certificateModal.classList.remove('hidden');
-          document.body.style.overflow = 'hidden';
-        });
-      });
-      closeModal.addEventListener('click', () => {
-        certificateModal.classList.add('hidden'); document.body.style.overflow = 'auto';
-      });
-      certificateModal.addEventListener('click', (e) => {
-        if (e.target === certificateModal) { certificateModal.classList.add('hidden'); document.body.style.overflow = 'auto'; }
-      });
-
-      // Contact form
-      const contactForm = document.getElementById('contact-form');
-      contactForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = document.getElementById('name').value;
-        alert(`ขอบคุณ ${name} สำหรับข้อความของคุณ! เราจะติดต่อกลับโดยเร็วที่สุด`);
-        contactForm.reset();
-      });
-
-      // Back to top
-      const backToTopButton = document.getElementById('back-to-top');
-      window.addEventListener('scroll', function () {
-        if (window.scrollY > 300) {
-          backToTopButton.classList.remove('opacity-0', 'invisible');
-          backToTopButton.classList.add('opacity-100', 'visible');
-        } else {
-          backToTopButton.classList.add('opacity-0', 'invisible');
-          backToTopButton.classList.remove('opacity-100', 'visible');
+        function generateQR() {
+            preview.innerHTML = "";
+            qrCode = new QRCode(preview, {
+                text: qrText.value,
+                width: parseInt(qrSize.value),
+                height: parseInt(qrSize.value),
+                colorDark: fgColor.value,
+                colorLight: bgColor.value,
+                correctLevel: QRCode.CorrectLevel[errorLevel.value],
+            });
         }
-        setActiveLink();
-      });
-      backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-      // QR Code Generator
-      const qrForm = document.getElementById('qr-form');
-      const qrType = document.getElementById('qr-type');
-      const qrInputs = document.querySelectorAll('.qr-input');
-      const qrCodePlaceholder = document.getElementById('qrcode-placeholder');
-      const qrCodeResult = document.getElementById('qrcode-result');
-      const qrCodeActions = document.getElementById('qrcode-actions');
-      const downloadQrButton = document.getElementById('download-qr');
-      const newQrButton = document.getElementById('new-qr');
+        qrText.addEventListener("input", generateQR);
+        qrSize.addEventListener("input", () => {
+            sizeDisplay.textContent = qrSize.value;
+            generateQR();
+        });
+        fgColor.addEventListener("input", generateQR);
+        bgColor.addEventListener("input", generateQR);
+        errorLevel.addEventListener("change", generateQR);
 
-      qrType.addEventListener('change', function () {
-        qrInputs.forEach(input => input.classList.add('hidden'));
-        document.getElementById(`${this.value}-input`).classList.remove('hidden');
-      });
+        downloadBtn.addEventListener("click", () => {
+            const img = preview.querySelector("img");
+            if (img) {
+                const link = document.createElement("a");
+                link.href = img.src;
+                link.download = "qrcode.png";
+                link.click();
+            }
+        });
 
-      qrForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        qrCodeResult.innerHTML = '';
-        const type = qrType.value;
-        let qrData = '';
-        switch (type) {
-          case 'url': qrData = document.getElementById('qr-url').value; break;
-          case 'text': qrData = document.getElementById('qr-text').value; break;
-          case 'email':
-            const email = document.getElementById('qr-email').value;
-            const subject = document.getElementById('qr-email-subject').value;
-            const body = document.getElementById('qr-email-body').value;
-            qrData = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            break;
-          case 'phone': qrData = `tel:${document.getElementById('qr-phone').value}`; break;
-          case 'sms':
-            const phone = document.getElementById('qr-sms-phone').value;
-            const message = document.getElementById('qr-sms-message').value;
-            qrData = `sms:${phone}?body=${encodeURIComponent(message)}`;
-            break;
-        }
-        if (!qrData) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
-        const size = document.getElementById('qr-size').value;
-        const qr = qrcode(0, 'M'); qr.addData(qrData); qr.make();
-        const qrImg = qr.createImgTag(size);
-        qrCodeResult.innerHTML = qrImg;
-        qrCodePlaceholder.classList.add('hidden');
-        qrCodeResult.classList.remove('hidden');
-        qrCodeActions.classList.remove('hidden');
-        const img = qrCodeResult.querySelector('img');
-        img.classList.add('mx-auto');
-        img.style.border = '10px solid white';
-        img.style.borderRadius = '8px';
-      });
-
-      downloadQrButton.addEventListener('click', function () {
-        const img = document.querySelector('#qrcode-result img');
-        if (!img) return;
-        const link = document.createElement('a');
-        link.download = 'qrcode.png';
-        link.href = img.src;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      });
-
-      newQrButton.addEventListener('click', function () {
-        qrForm.reset();
-        qrInputs.forEach(input => input.classList.add('hidden'));
-        document.getElementById('url-input').classList.remove('hidden');
-        qrCodeResult.classList.add('hidden');
-        qrCodeActions.classList.add('hidden');
-        qrCodePlaceholder.classList.remove('hidden');
-      });
-    });
-  </script>
+        // Initial load
+        generateQR();
+    </script>
 </body>
 
 </html>
